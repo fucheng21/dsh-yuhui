@@ -91,6 +91,8 @@ node tools/mcp-server.mjs --http 7317    # POST http://127.0.0.1:7317/mcp
 
 **注意**：MCP 只解决“谁能读”，库还在那台机器上；跨机器共享要等服务端模式。
 
+接 Antigravity / Cursor 的具体配置、以及“库该放哪台机器”，见 [docs/MCP.md](docs/MCP.md)。
+
 ## 改代码之前先看
 
 ```bash
