@@ -1,0 +1,50 @@
+{
+  "name": "dsh-yuhui",
+  "version": "0.76.1",
+  "private": true,
+  "type": "module",
+  "description": "鱼洄：小鱼自己的记忆骨架——按人分、可作废、带渠道与情绪、悬案与时间轴",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./client": "./client.js"
+  },
+  "files": [
+    "index.js",
+    "routes.js",
+    "cordis.patch.yml",
+    "README.md",
+    "import-soul.mjs",
+    "import-mem.mjs",
+    "client.settings-only.js",
+    "rollback-sidebar.sh",
+    "rollback.sh",
+    "client.js",
+    "backfill-turns.mjs",
+    "make-titles.mjs",
+    "collect-turns.mjs",
+    "prune-backups.mjs",
+    "diary.js",
+    "automem.js",
+    "dream.js",
+    "gen-firelight.mjs",
+    "page.js",
+    "api-util.js",
+    "api-write.js"
+  ],
+  "engines": {
+    "dsh": ">=0.2.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "slots"
+      ]
+    }
+  }
+}

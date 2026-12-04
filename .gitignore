@@ -1,0 +1,10 @@
+node_modules/
+*.db
+*.db-wal
+*.db-shm
+backups/
+vocab/
+weekly/
+*.log
+config.json
+.DS_Store
