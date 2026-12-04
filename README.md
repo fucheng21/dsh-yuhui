@@ -75,6 +75,22 @@ dsh plugin --profile web add dsh-yuhui
 
 **换机器怎么搬**：拷 `yuhui.db` 过去即可；两台同时写会打架，等"服务端模式"（规划中）。
 
+## 给别的客户端用（MCP）
+
+鱼洄的库不止插件能用——`tools/mcp-server.mjs` 把它包成 MCP，任何支持 MCP 的客户端（Cursor / Claude Desktop …）都能 `recall` / `remember`。
+
+```bash
+# stdio 模式（客户端里配 command）
+node tools/mcp-server.mjs
+
+# HTTP 模式（多个客户端，或同一台机器上别的程序）
+node tools/mcp-server.mjs --http 7317    # POST http://127.0.0.1:7317/mcp
+```
+
+四个动作：`recall`（想）/ `remember`（记）/ `task`（任务卡）/ `handoff`（交接卡）。
+
+**注意**：MCP 只解决“谁能读”，库还在那台机器上；跨机器共享要等服务端模式。
+
 ## 改代码之前先看
 
 ```bash

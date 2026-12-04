@@ -1,5 +1,11 @@
 # 变更记录
 
+## 0.78.0 — 2026-12-05 06:20 MCP 服务（让别的客户端也能读这库）
+- 新 `tools/mcp-server.mjs`：把鱼洄包成 MCP，暴露四个动作——`recall` / `remember` / `task` / `handoff`
+- 两种跑法：**stdio**（Cursor/Claude Desktop 那种，配 command 就行）、**HTTP**（`--http 7317`，POST `/mcp`）
+- 实测：stdio 下初始化 ✓、工具列表 ✓、`recall("腰疼")` 捞到夜班那条 ✓；HTTP 下 `recall("开源 发布")` 捞到发布那条 ✓
+- **边界说清**：MCP 只解决“嘴”，库仍在那台机器上；跨机器（手机↔电脑）还要服务端那步
+
 ## 0.77.0 — 2026-12-05 06:05 空库首次打开不再白屏（开源必踩的坑）
 - 有人 clone 下来装，页面一开就 `503 memory-db-unavailable`：**库还没建，只读打开必然失败**
 - 修法：`routes` 打不开库时，先叫 `index.ensureDb()` 建一次（建目录+建表），再重试
