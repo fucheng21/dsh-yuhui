@@ -505,7 +505,7 @@ async function renderTurns() {
   const dFrom = el("input"); dFrom.type = "date"; dFrom.title = "从哪天（含）";
   const dTo = el("input"); dTo.type = "date"; dTo.title = "到哪天（含）";
   const roleSel = el("select");
-  for (const [val, label] of [["", "谁说的：全部"], ["user", "只对方说"], ["assistant", "只我说"]]) {
+  for (const [val, label] of [["", "谁说的：全部"], ["user", "只主人说"], ["assistant", "只我说"]]) {
     const o = el("option", "", label); o.value = val; roleSel.appendChild(o);
   }
   const applyBtn = el("button", "mini", "筛");

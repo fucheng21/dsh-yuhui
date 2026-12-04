@@ -60,7 +60,7 @@ const SYNONYM_GROUPS = [
   ['拼豆', '开店', '店', '店铺'],
   ['铁律', '原则', '底线', '规矩'],
   ['立绘', '形象', '照片', '图片'],
-  ['用户', '你', '他', '她'],
+  ['主人', '你', '她'],
   ['哭', '难受', '委屈', '伤心'],
   ['开心', '高兴', '乐', '笑'],
   ['怕', '害怕', '慌', '紧张'],
@@ -221,8 +221,15 @@ export function mountApi(ctx, log = () => {}) {
       try {
         db = open()
       } catch (error) {
-        json(res, 503, { error: 'memory-db-unavailable', message: String(error?.message || error) })
-        return
+        // 空 HOME 首次打开时库还没建：叫 index 那边建一次再重试，别让页面一上来就 503
+        try {
+          const mod = await import('./index.js')
+          await mod.ensureDb?.()
+          db = open()
+        } catch (error2) {
+          json(res, 503, { error: 'memory-db-unavailable', message: String(error2?.message || error2) })
+          return
+        }
       }
       try {
         const url = new URL(req.url || '/', 'http://localhost')

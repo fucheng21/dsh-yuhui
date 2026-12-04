@@ -64,9 +64,9 @@ export function prefilter(talk) {
   const userChars = mine.join('').length
   const totalChars = all.length
 
-  // 对方说的话才有分量：对方一个字没说 → 基本不抽
+  // 主人说的话才有分量：主人一个字没说 → 基本不抽
   if (!mine.length) return { pass: false, hits, score: 0, reason: 'no-user-talk' }
-  // 对方这一轮说满 20 个字 → 一律抽（可配置的硬杠，宁可多花几分钱也不漏）
+  // 主人这一轮说满 20 个字 → 一律抽（主人定的硬杠，宁可多花几分钱也不漏）
   if (userChars >= 20) return { pass: true, hits, score: 99, reason: 'length20' }
   // 不足 20 字又没有强词 → 当寒暄跳过
   if (!hits.some((h) => STRONG.includes(h))) return { pass: false, hits, score: 0, reason: 'small-talk' }

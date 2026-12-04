@@ -1,5 +1,5 @@
 /**
- * dsh-yuhui · 鱼洄 — 一个给 AI 助手用的本地记忆骨架
+ * dsh-yuhui · 鱼洄（huí）— 小鱼自己的记忆骨架，v1
  *
  * 洄游的鱼记得来路。这套东西记的就是来路：
  *   person   — 谁
@@ -245,6 +245,19 @@ function similar(a, b) {
   let hit = 0
   for (const g of A) if (B.has(g)) hit++
   return hit / Math.max(A.size, B.size)
+}
+
+/** 给 routes 用：确保库和表都在（空 HOME 首次打开时调用） */
+export function ensureDb() {
+  // 开一次就关：openDb() 里带建目录和建表，跑完库就有了
+  try {
+    const db = openDb()
+    try { db.close() } catch { /* 忽略 */ }
+    return true
+  } catch (e) {
+    if (process.env.YDBG) console.error('[yuhui] ensureDb 失败：', e && e.stack ? e.stack.split('\n').slice(0,4).join(' | ') : e)
+    return false
+  }
 }
 
 function ensurePerson(db, personId, displayName) {
@@ -535,7 +548,7 @@ export function buildMemoryContext(forcedQuery) {
       ['腰', '腰疼', '腰酸', '腰痛', '背痛'], ['夜班', '通宵', '熬夜', '上班到很晚'],
       ['女朋友', '女友', '对象'], ['店', '拼豆', '开店', '店铺'],
       ['规矩', '原则', '底线', '铁律'], ['图', '照片', '图片', '立绘'],
-      // 外设/硬件（常问的）：轴、键盘、键帽、手柄、显卡……
+      // 外设/硬件（主人常问）：轴、键盘、键帽、手柄、显卡……
       ['轴', '轴体', '键盘', '键帽', '手柄', '外设', '机械键盘', '磁轴', '键位'],
       ['工资', '离职', '辞职', '劳动', '合同', '社保', '仲裁', '厂'],
       ['服务器', 'VPS', '节点', '代理', 'IP', '线路'],
@@ -557,10 +570,10 @@ export function buildMemoryContext(forcedQuery) {
     const scored = candidates.map((r) => {
       let hit = 0
       for (const t of terms) if (String(r.text).includes(t)) hit++
-      // 关于「用户」的事实，比助手自己的看法更该被想起
+      // 关于「主人」的事实，比我的看法更该被想起
       const about = (r.person && r.person !== 'self') ? 2 : 0
       const t0 = String(r.text).replace(/\s+/g, '')
-      // 「用户……」是事实，「助手认为……」是自己的看法：查事实时后者让路
+      // 「主人……」是事实，「小鱼认为……」是我的看法：查事实时后者让路
       const factBias = t0.startsWith(ownerName(db)) ? 6 : (t0.startsWith(assistantName() + '认为') || t0.startsWith(assistantName() + '主张') ? -6 : (r.layer === 'event' ? -2 : 0))
       return { ...r, score: hit * 10 + Number(r.weight || 3) + about + factBias }
     }).sort((a, b) => b.score - a.score)
@@ -1061,7 +1074,7 @@ export function apply(ctx) {
         text: { type: 'string', description: '一条一件事，写清楚发生了什么' },
         tags: { type: 'string' },
         weight: { type: 'number', description: '1-5，默认 3' },
-        person: { type: 'string', description: '和谁有关；用户本人填 master' },
+        person: { type: 'string', description: '和谁有关；主人的记忆填 master' },
         kind: { type: 'string' },
         emotion: { type: 'number', description: '-2..+2' },
         source: { type: 'string' },

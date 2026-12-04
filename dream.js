@@ -236,7 +236,7 @@ export function dayDigest(db, date) {
   const userRows = rows.filter((r) => r.role === 'user')
   const lines = []
   lines.push(hm(first.at) + ' 起，到 ' + hm(last.at) + '，一共说了 ' + rows.length + ' 句')
-  if (userRows.length) lines.push('对方说的：' + clip(userRows[0].text, 38))
+  if (userRows.length) lines.push('主人说的：' + clip(userRows[0].text, 38))
   lines.push('最后一句：' + clip(last.text, 38))
   return lines.slice(0, 3)
 }
