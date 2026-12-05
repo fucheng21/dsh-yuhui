@@ -36,14 +36,27 @@
 
 **前提**：Node.js（20 以上）+ 已装 DSH（`npm i -g @deepseek-ai/dsh`）。
 
+**一条命令（推荐，直接从 GitHub 装）**：
+
+```bash
+dsh plugin --profile web add github:fucheng21/dsh-yuhui
+```
+
+**或者 clone 下来装本地目录**（改代码方便）：
+
 ```bash
 git clone https://github.com/fucheng21/dsh-yuhui.git
-dsh plugin --profile web add ./dsh-yuhui      # 从本地目录装（这个包还没发 npm）
+dsh plugin --profile web add ./dsh-yuhui
 ```
 
 重启 DSH。第一次启动自己建库建表——**空库、空配置也能跑**，称呼和记忆留给你自己填。
 
-> 为什么不用 `add dsh-yuhui`：**这个包还没发布到 npm**，那是装不到的名字；从 clone 下来的目录装就行。
+> 如果 GitHub 直装时 pnpm 报「git-hosted plugins build … blocked」，在 `~/.dsh/profiles/web/pnpm-workspace.yaml` 里加一行再重试：
+> ```yaml
+> allowBuilds:
+>   - dsh-yuhui
+> ```
+> （这一步是 pnpm 的安全默认；本插件没有编译步骤，放行只是让安装继续。）
 
 ### 装完怎么确认它在工作（三步）
 
