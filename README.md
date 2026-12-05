@@ -34,11 +34,16 @@
 
 ## 装
 
+**前提**：Node.js（20 以上）+ 已装 DSH（`npm i -g @deepseek-ai/dsh`）。
+
 ```bash
-dsh plugin --profile web add dsh-yuhui
+git clone https://github.com/fucheng21/dsh-yuhui.git
+dsh plugin --profile web add ./dsh-yuhui      # 从本地目录装（这个包还没发 npm）
 ```
 
 重启 DSH。第一次启动自己建库建表——**空库、空配置也能跑**，称呼和记忆留给你自己填。
+
+> 为什么不用 `add dsh-yuhui`：**这个包还没发布到 npm**，那是装不到的名字；从 clone 下来的目录装就行。
 
 ### 装完怎么确认它在工作（三步）
 
