@@ -1,9 +1,8 @@
 {
   "name": "dsh-yuhui",
-  "version": "0.78.0",
-  "private": true,
+  "version": "0.78.1",
   "type": "module",
-  "description": "鱼洄：小鱼自己的记忆骨架——按人分、可作废、带渠道与情绪、悬案与时间轴",
+  "description": "给 AI 助手用的本地记忆库：SQLite 落地、可查可改、自带日记与定时整理",
   "main": "index.js",
   "exports": {
     ".": "./index.js",
@@ -40,5 +39,20 @@
         "slots"
       ]
     }
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fucheng21/dsh-yuhui.git"
+  },
+  "homepage": "https://github.com/fucheng21/dsh-yuhui#readme",
+  "bugs": {
+    "url": "https://github.com/fucheng21/dsh-yuhui/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "memory",
+    "sqlite",
+    "ai-agent"
+  ]
 }

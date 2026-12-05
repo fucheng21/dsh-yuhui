@@ -36,13 +36,19 @@
 
 **前提**：Node.js（20 以上）+ 已装 DSH（`npm i -g @deepseek-ai/dsh`）。
 
-**一条命令（推荐，直接从 GitHub 装）**：
+**一条命令（推荐，从 npm 装）**：
+
+```bash
+dsh plugin --profile web add dsh-yuhui
+```
+
+**也可以直接从 GitHub 装**（想跟最新提交走）：
 
 ```bash
 dsh plugin --profile web add github:fucheng21/dsh-yuhui
 ```
 
-**或者 clone 下来装本地目录**（改代码方便）：
+**或者 clone 下来装本地目录**（要改代码时最方便）：
 
 ```bash
 git clone https://github.com/fucheng21/dsh-yuhui.git
