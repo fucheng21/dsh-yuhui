@@ -1,7 +1,6 @@
 {
   "name": "dsh-yuhui",
   "version": "0.78.2",
-  "private": true,
   "type": "module",
   "description": "给 AI 助手用的本地记忆库：SQLite 落地、可查可改、自带日记与定时整理",
   "main": "index.js",
