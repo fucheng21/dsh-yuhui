@@ -39,3 +39,20 @@ node tools/check.mjs
 - 别把“我觉得它在跑”当证据，**看时间戳、看文件、看接口**。
 
 （2026-12-02 建）
+
+
+## 发版到 npm（踩过的坑都在这）
+
+1. 改 `package.json` 的 **version**（不能覆盖已发版本）；
+2. 同步到开源副本 `/root/开源-dsh-yuhui/`，别把库、配置、备份带进去；
+3. 三个字段每次都要对：`description`（别带私人称呼）、`files`（白名单）、`private`（**必须去掉**，否则 `EPRIVATE`）；
+4. `npm pack --dry-run` 看一遍文件清单（21 个文件、约 80KB 是正常的）；
+5. `npm publish --access public`；
+6. 验证：`npm view dsh-yuhui version`（刚发完可能还是旧值，等 30–60 秒再查）；
+7. **token 权限**要勾 `Bypass 2FA`，否则会跳浏览器登录；勾了 `stage` 那种会进暂存区，还得去 npm 网站点 Approve。
+
+## 别人装不上时先查这三样
+
+1. DSH 装了没（`dsh -v`）、Node 20+；
+2. npm 装的：`dsh plugin --profile web add dsh-yuhui`；
+3. GitHub 装的：先被 pnpm 拦就加 `allowBuilds: [dsh-yuhui]` 到 profile 的 `pnpm-workspace.yaml`。

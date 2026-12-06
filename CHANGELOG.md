@@ -1,5 +1,11 @@
 # 变更记录
 
+## 0.78.1 — 2026-12-06 13:00 两边版本对齐 + 发版流程写进清单
+- 工作版（0.78.0）和已发布的 npm 版（0.78.1）对齐，元数据一致，免得以后分叉
+- `CHECKLIST.md` 新增两节：**发版到 npm**（6 步 + 三个必查字段）、**别人装不上先查哪三样**
+- 记下这次真踩的坑：`private: true` 会 EPRIVATE、token 要勾 Bypass 2FA、勾了 stage 会进暂存区
+- 自检四项全绿（现行记忆 675 / 原文 14929）
+
 ## 0.78.0 — 2026-12-05 06:20 MCP 服务（让别的客户端也能读这库）
 - 新 `tools/mcp-server.mjs`：把鱼洄包成 MCP，暴露四个动作——`recall` / `remember` / `task` / `handoff`
 - 两种跑法：**stdio**（Cursor/Claude Desktop 那种，配 command 就行）、**HTTP**（`--http 7317`，POST `/mcp`）
