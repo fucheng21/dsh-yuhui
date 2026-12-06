@@ -32,8 +32,8 @@ const STOP = new Set(['今天', '昨天', '没有', '什么', '自己', '我们'
   '可以', '因为', '所以', '一个', '不是', '就是', '如果', '然后', '现在', '还有', '感觉', '觉得', '东西', '事情',
   '的日记', '这天', '最近', '版本'])
 
-// 这些是「句式开头」不是词：主人认为 / 小鱼建议 / 他要求……
-const isNoise = (w) => /^(主人|小鱼|他|她|用户|助手)/.test(w) || w.startsWith('的') || w.endsWith('的')
+// 这些是「句式开头」不是词：用户认为 / 助手建议 / 他要求……
+const isNoise = (w) => /^(用户|助手|他|她|本人)/.test(w) || w.startsWith('的') || w.endsWith('的')
 
 const db = new DatabaseSync(DB, { readOnly: true })
 const rows = db.prepare("SELECT layer, text, tags FROM memory WHERE status='active' AND archived_at=0").all()

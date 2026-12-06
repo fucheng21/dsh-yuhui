@@ -47,7 +47,7 @@ const STRONG = [
   // 身体与生活
   '腰疼', '腰痛', '腰酸', '背痛', '生病', '医院', '吃药', '睡不着', '熬夜', '夜班',
   // 钱与工作
-  '工资', '手头紧', '没钱', '借钱', '还钱', '辞职', '上班', '进厂', '冷冻区', '开店', '拼豆', '止损',
+  '工资', '手头紧', '没钱', '借钱', '还钱', '辞职', '上班', '进厂', '车间', '开店', '门店', '止损',
   // 人与关系
   '女朋友', '女朋友', '家里', '我妈', '奶奶', '爸爸', '生日',
   // 决定与变动
@@ -64,9 +64,9 @@ export function prefilter(talk) {
   const userChars = mine.join('').length
   const totalChars = all.length
 
-  // 主人说的话才有分量：主人一个字没说 → 基本不抽
+  // 对方说的话才有分量：对方一个字没说 → 基本不抽
   if (!mine.length) return { pass: false, hits, score: 0, reason: 'no-user-talk' }
-  // 主人这一轮说满 20 个字 → 一律抽（主人定的硬杠，宁可多花几分钱也不漏）
+  // 对方这一轮说满 20 个字 → 一律抽（可配置的硬杠，宁可多花几分钱也不漏）
   if (userChars >= 20) return { pass: true, hits, score: 99, reason: 'length20' }
   // 不足 20 字又没有强词 → 当寒暄跳过
   if (!hits.some((h) => STRONG.includes(h))) return { pass: false, hits, score: 0, reason: 'small-talk' }

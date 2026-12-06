@@ -31,7 +31,7 @@ const doc = {
 }
 const data = {
   '/summary': { total: 5, active: 5, layers: [{ layer: 'fact', label: '事实', count: 5 }] },
-  '/person': { items: [{ id: 'master', display_name: '主人', first_seen: Date.now(), last_seen: Date.now() }] },
+  '/person': { items: [{ id: 'master', display_name: '用户', first_seen: Date.now(), last_seen: Date.now() }] },
   '/impressions': { items: [] },
   '/attachments': { items: [] },
   '/version': { version: 'x', changelog: [] },

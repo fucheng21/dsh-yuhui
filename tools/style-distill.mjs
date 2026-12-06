@@ -1,5 +1,5 @@
 /**
- * 风格集蒸馏（第一步：从过去的原文里捞“主人纠正我”的样本）
+ * 风格集蒸馏（第一步：从过去的原文里捞“用户纠正我”的样本）
  *
  * 只读 turns，写 ~/.dsh/yuhui/style.jsonl
  * 用法：node tools/style-distill.mjs [--preview]
